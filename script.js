@@ -82,3 +82,32 @@ document.addEventListener('DOMContentLoaded', () => {
   // Load tasks when page is loaded
   loadTasks();
 });
+
+function addTask() {
+  const taskText = taskInput.value.trim();
+
+  if (taskText !== '') {
+    // Create a new li element and set its textContent
+    const li = document.createElement('li');
+    li.textContent = taskText;
+
+    // Create a remove button
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = 'Remove';
+    removeBtn.className = 'remove-btn';
+
+    // Assign onclick event to remove the li element from taskList
+    removeBtn.onclick = () => {
+      taskList.removeChild(li);
+    };
+
+    // Append the remove button to li, then append li to taskList
+    li.appendChild(removeBtn);
+    taskList.appendChild(li);
+
+    // Clear the task input field
+    taskInput.value = '';
+  } else {
+    alert('Please enter a task.');
+  }
+}
